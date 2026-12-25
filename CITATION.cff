@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying manuscript; repository DOI and publication details will be added when available."
-title: "Language model personas express traits but not human personality dynamics"
+title: "Language model personas express traits despite attenuated person–situation dynamics"
 type: software
 version: "0.1.0-review-preparation"
 authors:

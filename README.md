@@ -1,6 +1,6 @@
 # Prompted Persona
 
-Code for **Language model personas express traits but not human personality dynamics**.
+Code for **Language model personas express traits despite attenuated person–situation dynamics**.
 
 ## Four places to look
 
