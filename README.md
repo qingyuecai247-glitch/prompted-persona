@@ -13,18 +13,51 @@ Code for **Language model personas express traits but not human personality dyna
 
 **Use run.py at repository root to choose a task.** You do not need to navigate nested numbered directories.
 
-## Setup
+## System requirements and installation
 
-Python3.11+ recommended:
+### Synthetic demo
+
+A standard CPU computer is sufficient. The demo needs no GPU, API key or study data. The demo and its four cluster tests passed on Debian GNU/Linux 13 (x86-64) and macOS 26.6 (arm64) with Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0 and scikit-learn 1.8.0. These versions describe the demo checks only. The demo itself imports NumPy and pandas.
+
+From the repository root, with Python 3.12 installed, run the following in a Linux or macOS shell.
 
 ```sh
-python -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
+python -m pip install -r requirements/demo.txt
+python scripts/demo_cluster.py
+python -m unittest discover -s tests -p 'test_figure2_cluster.py' -v
+```
+
+**Installation time.** Creating the environment and installing the demo packages with the pip cache disabled took about 23 seconds on the Mac. This excludes installing Python and downloading the repository. Network speed and wheel availability affect installation time.
+
+**Expected output.** The script reads [the synthetic CSV](examples/synthetic_cluster_profiles.csv), prints JSON and writes the same result to `outputs/demo_cluster/summary.json`. Expect 48 observations from 12 people, a mean near `[0.169684, 0.040853]`, a 2 × 2 person-cluster covariance matrix and coordinate-wise 95% percentile intervals from 1,999 whole-person bootstrap draws (seed 20261022). The rows of `coordinate_percentile95` give the lower and upper bounds, respectively. The test command should report four tests and `OK`.
+
+**Demo runtime.** The script took about 0.6 seconds on the Debian CPU system. On the Mac it took 10.6 seconds on first launch and 0.4 seconds on a repeat run. These times exclude installation and tests.
+
+### Study workflows
+
+For CPU analysis, use a separate Python 3.11+ environment. From the repository root, run:
+
+```sh
+python3 -m venv .analysis-venv
+source .analysis-venv/bin/activate
 python -m pip install -r requirements.txt
 python run.py --help
 ```
 
-Optional client dependencies: requirements/generation.txt. NumPy/pandas-only statistics: requirements/sae_cpu.txt. R packages: requirements/environment.yml. Node dependencies in package.json are only needed for Figure3 PDF export.
+- [Analysis dependencies](requirements/analysis.txt) include factor-analyzer for factor diagnostics and umap-learn and adjustText for SAE projections. Run `python -m sae.umap --help` from the repository root to avoid shadowing the installed umap package.
+- For R analyses, run `conda env create -f requirements/environment.yml` and `conda activate linguistic-persona` to use the combined Python and R 4.4 environment. For Figure 3 PDF/PNG export, install Node.js and run `npm install` using [package.json](package.json).
+- For generation clients, run `python -m pip install -r requirements/generation.txt`. Proprietary models require API access. Full local open-weight inference, hidden-state extraction and SAE perturbations require compatible GPUs and model weights. The SAE pipeline also uses PyTorch, Transformers, Accelerate, huggingface-hub, OpenSAE and PyYAML for YAML configuration. See [environment provenance](docs/ENVIRONMENT_PROVENANCE.md) for the recorded OpenSAE revision and outstanding hardware and checkpoint details.
+- For Figure 6 v7 statistics alone, use `python -m pip install -r requirements/sae_cpu.txt`. Full reproduction requires the separate reviewer archive. The demo timings and test results do not cover these workflows.
+
+## Run on your own data
+
+For a CSV with one response per row and columns Q1 through Q60 in BFI-2 item order, run the following command. It adds five domain scores to a new CSV. See [scoring instructions](docs/BFI2_SCORING.md) for accepted values and item ordering.
+
+```sh
+python generation/score_bfi2.py --input /path/to/item_responses.csv --output /path/to/rescored.csv
+```
 
 ## Generate data
 
@@ -59,16 +92,7 @@ python run.py figure2-cluster --data-root /path/to/reviewer_archive/code/data/ra
 python run.py figure6-v7-statistics --reference-root /path/to/reviewer_archive/code/data/reference
 ```
 
-Figure2 inference uses199,999 whole-person draws, seed20261021. Figure6d uses three formal v7 shards and5,000 crossed-bootstrap draws, seed20260720. Figure redraws and statistical computations are separate tasks. See docs/PAPER_CODE_MAP.md for detailed correspondence.
-
-## Try without study data
-
-```sh
-python scripts/demo_cluster.py
-python -m unittest discover -s tests -p test_figure2_cluster.py -v
-```
-
-The demo uses48 wholly synthetic observations from12 simulated people. Study observations, questionnaires, situation datasets, named personas and model weights are provided separately.
+Figure2 inference uses 199,999 whole-person draws, seed 20261021. Figure6d uses three formal v7 shards and 5,000 crossed-bootstrap draws, seed 20260720. Figure redraws and statistical computations are separate tasks. See docs/PAPER_CODE_MAP.md for detailed correspondence.
 
 ## Supporting folders
 
@@ -85,4 +109,4 @@ Human source: Kuper et al.(2024), https://doi.org/10.1037/pspp0000473 ; https://
 
 ## BFI-2 scoring
 
-Full60-item domain scoring is shared by the generation clients. See [scoring instructions](docs/BFI2_SCORING.md). Existing item-level CSVs can be rescored with generation/score_bfi2.py.
+Full 60-item domain scoring is shared by the generation clients. See [scoring instructions](docs/BFI2_SCORING.md). Existing item-level CSVs can be rescored with generation/score_bfi2.py.

@@ -25,3 +25,10 @@ dependencies:
   - r-rcolorbrewer
   - r-svglite
   - r-ragg
+  - pip
+  - pip:
+      - factor-analyzer>=0.5.1
+      - umap-learn>=0.5
+      - adjustText>=1
+      - pypdf>=5
+      - pypdfium2>=4
