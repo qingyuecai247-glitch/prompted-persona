@@ -51,11 +51,11 @@ python run.py --help
 - For generation clients, run `python -m pip install -r requirements/generation.txt`. Proprietary models require API access. Full local open-weight inference, hidden-state extraction and SAE perturbations require compatible GPUs and model weights. The SAE pipeline also uses PyTorch, Transformers, Accelerate, huggingface-hub, OpenSAE and PyYAML for YAML configuration. See [environment provenance](docs/ENVIRONMENT_PROVENANCE.md) for the server package snapshot, model identifiers and limits of the run records.
 - For Figure 6 v7 statistics alone, use `python -m pip install -r requirements/sae_cpu.txt`. Full reproduction requires the separate reviewer archive. The demo timings and test results do not cover these workflows.
 
-### Historical SAE hardware
+### SAE hardware and software environment
 
-The synthetic demo and CPU-based statistical analyses require no GPU. A laboratory server record from 13 December 2025 lists three NVIDIA A40 GPUs (48 GB each), NVIDIA driver 535.261.03 and driver-reported CUDA 12.2. Earlier SAE experiments used Python 3.10. This describes the available hardware at the time. The number of GPUs required for a particular run depends on the workload.
+The synthetic demo and CPU-based statistical analyses require no GPU. The laboratory server had three NVIDIA A40 GPUs (48 GB per GPU). The 25 December 2026 server check confirmed Ubuntu 20.04.1 LTS, NVIDIA driver 535.261.03, driver-reported CUDA 12.2 and Python 3.12.13 in the OpenSAE environment. This describes the available hardware and checked environment, not a minimum GPU count.
 
-The [server snapshot](docs/ENVIRONMENT_PROVENANCE.md) from 31 August 2026 lists PyTorch `2.4.1+cu121` and Transformers `4.44.1`. It postdates the July 2026 experiments, so the exact versions used for each run remain unconfirmed.
+The archived V7 environment snapshot dated 31 August 2026 records PyTorch `2.4.1+cu121` (CUDA 12.1 build), Transformers `4.44.1`, Accelerate `1.14.0` and the exact OpenSAE software revision. See [environment provenance](docs/ENVIRONMENT_PROVENANCE.md) for additional core package versions. The snapshot postdates the July 2026 runs, and the December check is later still; the exact per-run software versions remain unverified. Full GPU workloads have not been rerun for this documentation update.
 
 ## Run on your own data
 
