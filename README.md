@@ -105,7 +105,7 @@ Figure2 inference uses 199,999 whole-person draws, seed 20261021. Figure6d uses 
 - outputs/: generated results (ignored by Git).
 - docs/: paper-to-code map and environment/configuration notes.
 
-Human source: Kuper et al.(2024), https://doi.org/10.1037/pspp0000473 ; https://osf.io/4ps29/ . Third-party terms apply. Set service credentials and local assets yourself; no private server configuration is included. A project-wide code license remains pending author approval (LICENSE_NOTICE.md).
+Human source: Kuper et al.(2024), https://doi.org/10.1037/pspp0000473 ; https://osf.io/4ps29/ . Third-party terms apply. Set service credentials and local assets yourself; no private server configuration is included. Original project source code is released under the [MIT License](LICENSE). Third-party code, model and SAE weights, datasets and other separately licensed materials remain subject to their respective terms; see [LICENSE_NOTICE.md](LICENSE_NOTICE.md).
 
 ## BFI-2 scoring
 
